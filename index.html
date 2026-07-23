@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garage Luis — Mecánica, Carrocería y Venta de Autos | Montréal</title>
+<meta name="description" content="Garage Luis: mecánica general, carrocería y pintura, venta de autos usados certificados. Tres sucursales en la Grande Région de Montréal. Cotización gratuita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#E31E24;
+    --red-dark:#A6151A;
+    --black:#0D0D0F;
+    --charcoal:#19191C;
+    --steel:#3A3D42;
+    --steel-light:#6b6f75;
+    --paper:#F3F1EC;
+    --white:#FFFFFF;
+    --amber:#FFB81C;
+    --radius:2px;
+    --maxw:1240px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Work Sans',sans-serif;
+    background:var(--paper);
+    color:var(--black);
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4,.display{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.02em;
+    line-height:1.05;
+    font-weight:700;
+  }
+  .mono{font-family:'Roboto Mono',monospace; letter-spacing:.03em;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    font-family:'Roboto Mono',monospace;
+    font-size:.78rem;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--red);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:''; width:26px; height:2px; background:var(--red); display:inline-block;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:15px 30px;
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    font-size:.92rem;
+    border-radius:var(--radius);
+    border:2px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-red{background:var(--red); color:var(--white);}
+  .btn-red:hover{background:var(--red-dark);}
+  .btn-outline{border-color:var(--white); color:var(--white); background:transparent;}
+  .btn-outline:hover{background:var(--white); color:var(--black);}
+  .btn-black{background:var(--black); color:var(--white);}
+  .btn-black:hover{background:var(--charcoal);}
+
+  /* Hazard divider — signature element */
+  .hazard{
+    height:12px;
+    width:100%;
+    background:repeating-linear-gradient(135deg, var(--black) 0 18px, var(--amber) 18px 36px);
+  }
+  .hazard.thin{height:6px;}
+
+  /* HEADER */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    background:rgba(13,13,15,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:0 24px;
+    display:flex; align-items:center; justify-content:space-between;
+    height:78px;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand img{height:48px; width:auto; background:var(--white); padding:4px 8px; border-radius:3px;}
+  nav.primary-nav{display:flex; align-items:center; gap:34px;}
+  nav.primary-nav a{
+    color:var(--white); font-family:'Oswald',sans-serif; font-size:.85rem;
+    text-transform:uppercase; letter-spacing:.08em; font-weight:500;
+    position:relative; padding:6px 0;
+  }
+  nav.primary-nav a::after{
+    content:''; position:absolute; left:0; bottom:0; height:2px; width:0;
+    background:var(--red); transition:width .2s ease;
+  }
+  nav.primary-nav a:hover::after{width:100%;}
+  .nav-cta{display:flex; align-items:center; gap:16px;}
+  .phone-chip{
+    display:flex; align-items:center; gap:8px; color:var(--white);
+    font-family:'Roboto Mono',monospace; font-size:.85rem;
+  }
+  .phone-chip svg{width:16px; height:16px; fill:var(--amber);}
+  .hamburger{
+    display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:10px;
+  }
+  .hamburger span{width:26px; height:2px; background:var(--white); display:block; transition:.25s;}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .hamburger.open span:nth-child(2){opacity:0;}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  .mobile-menu{
+    display:none; position:fixed; top:78px; left:0; right:0; bottom:0;
+    background:var(--black); z-index:999; padding:30px 24px;
+    flex-direction:column; gap:0; overflow-y:auto;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{
+    color:var(--white); font-family:'Oswald',sans-serif; text-transform:uppercase;
+    font-size:1.3rem; padding:18px 0; border-bottom:1px solid rgba(255,255,255,.1);
+    letter-spacing:.04em;
+  }
+  .mobile-menu .btn{margin-top:26px; width:100%;}
+
+  /* HERO SLIDER */
+  .hero{position:relative; height:100vh; min-height:620px; overflow:hidden;}
+  .slide{
+    position:absolute; inset:0; opacity:0; transition:opacity 1.1s ease;
+    background-size:cover; background-position:center;
+  }
+  .slide.active{opacity:1;}
+  .slide::before{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(0deg, rgba(10,10,11,.88) 0%, rgba(10,10,11,.55) 45%, rgba(10,10,11,.35) 100%);
+  }
+  .slide-content{
+    position:relative; z-index:2; height:100%;
+    display:flex; flex-direction:column; justify-content:center;
+    max-width:var(--maxw); margin:0 auto; padding:0 24px 60px;
+  }
+  .slide-count{
+    font-family:'Roboto Mono',monospace; color:var(--amber); font-size:.9rem;
+    letter-spacing:.15em; margin-bottom:18px;
+  }
+  .hero h1{
+    color:var(--white); font-size:clamp(2.6rem,6.6vw,5.2rem); max-width:820px;
+  }
+  .hero h1 span{color:var(--red);}
+  .hero p.sub{
+    color:#e7e6e2; max-width:560px; font-size:1.08rem; margin:22px 0 32px;
+    font-family:'Work Sans',sans-serif;
+  }
+  .hero-btns{display:flex; gap:16px; flex-wrap:wrap;}
+  .hero-dots{
+    position:absolute; bottom:34px; left:0; right:0; z-index:3;
+    display:flex; justify-content:center; gap:12px;
+  }
+  .hero-dots button{
+    width:38px; height:4px; background:rgba(255,255,255,.35); border:none; cursor:pointer; padding:0;
+    transition:background .2s ease;
+  }
+  .hero-dots button.active{background:var(--red);}
+
+  /* SECTION HEADERS */
+  section{padding:90px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(2rem,4.2vw,2.9rem);}
+  .section-head p{color:var(--steel); margin-top:16px; font-size:1.05rem;}
+  .section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+  .section-head.on-dark h2{color:var(--white);}
+  .section-head.on-dark .eyebrow{color:var(--amber);}
+  .section-head.on-dark .eyebrow::before{background:var(--amber);}
+  .section-head.on-dark p{color:#c9c8c4;}
+
+  /* ABOUT / STATS */
+  .about-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:60px; align-items:center;}
+  .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:36px;}
+  .stat{border-left:3px solid var(--red); padding-left:16px;}
+  .stat .num{font-family:'Oswald',sans-serif; font-size:2.4rem; font-weight:700;}
+  .stat .label{font-size:.82rem; color:var(--steel); text-transform:uppercase; letter-spacing:.05em; font-family:'Roboto Mono',monospace;}
+  .about-photo{position:relative;}
+  .about-photo img{width:100%; height:460px; object-fit:cover; border-radius:var(--radius);}
+  .badge-stamp{
+    position:absolute; top:-24px; right:-24px; width:120px; height:120px;
+    background:var(--red); color:var(--white); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    transform:rotate(-12deg); box-shadow:0 10px 24px rgba(0,0,0,.25);
+    font-family:'Oswald',sans-serif; font-weight:700; font-size:.78rem; text-transform:uppercase;
+    line-height:1.2; letter-spacing:.03em; border:3px dashed rgba(255,255,255,.6);
+  }
+
+  /* SERVICES */
+  .services-dark{background:var(--black); color:var(--white);}
+  .service-tabs{display:flex; gap:14px; margin-bottom:44px; flex-wrap:wrap;}
+  .tab-btn{
+    font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.05em;
+    font-size:.85rem; padding:12px 22px; background:var(--charcoal); color:#cfced0;
+    border:1px solid rgba(255,255,255,.12); cursor:pointer; border-radius:var(--radius);
+  }
+  .tab-btn.active{background:var(--red); color:var(--white); border-color:var(--red);}
+  .service-panels{position:relative;}
+  .service-panel{display:none; grid-template-columns:1fr 1fr; gap:50px; align-items:center;}
+  .service-panel.active{display:grid;}
+  .service-panel img{width:100%; height:380px; object-fit:cover; border-radius:var(--radius);}
+  .service-panel h3{font-size:1.9rem; color:var(--white); margin-bottom:18px;}
+  .service-list{list-style:none; margin:22px 0 30px;}
+  .service-list li{
+    display:flex; gap:12px; align-items:flex-start; padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,.08); color:#dcdbd7;
+  }
+  .service-list li::before{content:'—'; color:var(--red); font-weight:700;}
+
+  /* WHY US */
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:26px;}
+  .why-card{
+    background:var(--white); border:1px solid #e4e1d8; padding:30px 24px; border-radius:var(--radius);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .why-card:hover{transform:translateY(-6px); box-shadow:0 16px 28px rgba(0,0,0,.08);}
+  .why-card .n{font-family:'Roboto Mono',monospace; color:var(--red); font-size:.85rem; margin-bottom:14px;}
+  .why-card h4{font-size:1.15rem; margin-bottom:10px;}
+  .why-card p{color:var(--steel); font-size:.94rem;}
+
+  /* PROMO BANNER */
+  .promo{
+    background:var(--red); color:var(--white); padding:64px 0;
+    position:relative; overflow:hidden;
+  }
+  .promo::after{
+    content:''; position:absolute; right:-60px; top:-60px; width:260px; height:260px;
+    border:3px dashed rgba(255,255,255,.35); border-radius:50%;
+  }
+  .promo-inner{display:grid; grid-template-columns:1.3fr .7fr; gap:40px; align-items:center; position:relative; z-index:2;}
+  .promo h2{font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:14px;}
+  .promo .quote{font-size:1.05rem; font-style:italic; max-width:560px; color:#ffe3e0;}
+  .promo-card{
+    background:var(--white); color:var(--black); padding:28px; border-radius:var(--radius);
+    text-align:center;
+  }
+  .promo-card .month{font-family:'Roboto Mono',monospace; color:var(--red); font-size:.85rem; letter-spacing:.1em;}
+  .promo-card h3{font-size:1.5rem; margin:10px 0 18px;}
+
+  /* LOCATIONS */
+  .loc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .loc-card{
+    background:var(--white); border-radius:var(--radius); overflow:hidden;
+    border:1px solid #e4e1d8; display:flex; flex-direction:column;
+  }
+  .loc-card .loc-top{background:var(--black); color:var(--white); padding:22px 24px;}
+  .loc-card .loc-top .tag{font-family:'Roboto Mono',monospace; color:var(--amber); font-size:.75rem; letter-spacing:.1em;}
+  .loc-card .loc-top h3{font-size:1.3rem; margin-top:8px;}
+  .loc-body{padding:24px; flex:1; display:flex; flex-direction:column; gap:14px;}
+  .loc-line{display:flex; gap:10px; font-size:.92rem; color:var(--steel);}
+  .loc-line svg{width:18px; height:18px; flex-shrink:0; fill:var(--red); margin-top:2px;}
+  .loc-map{width:100%; height:170px; border:0; filter:grayscale(.15);}
+  .loc-actions{padding:0 24px 24px; display:flex; gap:10px; flex-wrap:wrap;}
+  .loc-actions .btn{flex:1; padding:12px 14px; font-size:.78rem;}
+
+  /* GALLERY */
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:190px; gap:14px;
+  }
+  .gallery-grid a{position:relative; overflow:hidden; border-radius:var(--radius); display:block;}
+  .gallery-grid img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+  .gallery-grid a:hover img{transform:scale(1.08);}
+  .gallery-grid .tall{grid-row:span 2;}
+  .gallery-grid a::before{
+    content:''; position:absolute; inset:0; background:linear-gradient(0deg, rgba(0,0,0,.45), transparent 50%);
+    opacity:0; transition:opacity .25s ease; z-index:1;
+  }
+  .gallery-grid a:hover::before{opacity:1;}
+
+  /* SOCIAL PROOF */
+  .social-strip{background:var(--charcoal); color:var(--white); padding:50px 0;}
+  .social-inner{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:30px;}
+  .social-stats{display:flex; gap:46px; flex-wrap:wrap;}
+  .social-stats div .num{font-family:'Oswald',sans-serif; font-size:2rem; font-weight:700; color:var(--amber);}
+  .social-stats div .label{font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:#bdbcb8; font-family:'Roboto Mono',monospace;}
+
+  /* CONTACT */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+  .form-field{margin-bottom:18px;}
+  .form-field label{
+    display:block; font-family:'Roboto Mono',monospace; font-size:.75rem; text-transform:uppercase;
+    letter-spacing:.08em; margin-bottom:8px; color:var(--steel);
+  }
+  .form-field input, .form-field select, .form-field textarea{
+    width:100%; padding:14px 16px; border:1px solid #d8d5cb; background:var(--white);
+    font-family:'Work Sans',sans-serif; font-size:.95rem; border-radius:var(--radius);
+  }
+  .form-field textarea{min-height:110px; resize:vertical;}
+  .contact-info-card{background:var(--black); color:var(--white); padding:34px; border-radius:var(--radius);}
+  .contact-info-card .row{display:flex; gap:14px; padding:16px 0; border-bottom:1px solid rgba(255,255,255,.1);}
+  .contact-info-card .row svg{width:20px; height:20px; fill:var(--red); flex-shrink:0;}
+  .contact-info-card h4{color:var(--white); margin-bottom:4px; font-size:1rem;}
+  .contact-info-card p{color:#c9c8c4; font-size:.9rem;}
+
+  /* FOOTER */
+  footer{background:var(--black); color:#a9a8a4; padding:60px 0 24px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px;}
+  .footer-grid img{height:44px; margin-bottom:16px; background:var(--white); padding:4px 8px; border-radius:3px;}
+  .footer-grid h5{color:var(--white); font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:.9rem; margin-bottom:16px; letter-spacing:.06em;}
+  .footer-grid ul{list-style:none;}
+  .footer-grid li{margin-bottom:10px; font-size:.9rem;}
+  .footer-grid li a:hover{color:var(--white);}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.1); margin-top:40px; padding-top:22px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:.8rem;
+  }
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media(prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+
+  /* RESPONSIVE */
+  @media(max-width:980px){
+    .about-grid, .contact-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .loc-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .service-panel{grid-template-columns:1fr;}
+    .service-panel img{height:280px;}
+    .promo-inner{grid-template-columns:1fr;}
+  }
+  @media(max-width:820px){
+    nav.primary-nav, .nav-cta .phone-chip{display:none;}
+    .hamburger{display:flex;}
+    .about-photo img{height:320px;}
+  }
+  @media(max-width:600px){
+    .why-grid{grid-template-columns:1fr;}
+    section{padding:64px 0;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .stat-row{grid-template-columns:1fr;}
+    .hero{min-height:560px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand">
+      <img src="http://arqfra-ai.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-22-at-6.00.34-PM-1.jpeg" alt="Garage Luis">
+    </div>
+    <nav class="primary-nav">
+      <a href="#servicios">Servicios</a>
+      <a href="#carroceria">Carrocería</a>
+      <a href="#autos">Autos usados</a>
+      <a href="#sucursales">Sucursales</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="phone-chip">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.7 5.1 6.5 6.5l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1.1.5 1.1 1.1V20c0 .6-.5 1.1-1.1 1.1C10.6 21.1 2.9 13.4 2.9 3.9 2.9 3.3 3.4 2.8 4 2.8h3.4c.6 0 1.1.5 1.1 1.1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1L6.6 10.8z"/></svg>
+        514-318-8440
+      </span>
+      <a href="#contacto" class="btn btn-red">Cotización gratis</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#servicios">Servicios</a>
+    <a href="#carroceria">Carrocería</a>
+    <a href="#autos">Autos usados</a>
+    <a href="#sucursales">Sucursales</a>
+    <a href="#galeria">Galería</a>
+    <a href="#contacto">Contacto</a>
+    <a href="#contacto" class="btn btn-red">Cotización gratis</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1596986952526-3be237187071?auto=format&fit=crop&w=1800&q=80')">
+    <div class="slide-content">
+      <div class="slide-count mono">01 / 03 — CARROCERÍA &amp; PINTURA</div>
+      <h1>Tu auto sale del taller<br><span>como si fuera nuevo.</span></h1>
+      <p class="sub">Reparación de óxido, pintura completa y retoques, abolladuras, rayones y soldadura por puntos. Trabajo de carrocería hecho con precisión, en Saint-Michel, Montréal.</p>
+      <div class="hero-btns">
+        <a href="#carroceria" class="btn btn-red">Ver servicios de carrocería</a>
+        <a href="tel:5143188440" class="btn btn-outline">Llamar ahora</a>
+      </div>
+    </div>
+  </div>
+  <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1702146713858-8e7d1cc29fe8?auto=format&fit=crop&w=1800&q=80')">
+    <div class="slide-content">
+      <div class="slide-count mono">02 / 03 — MECÁNICA GENERAL</div>
+      <h1>¿Problema mecánico?<br><span>Tenemos la solución.</span></h1>
+      <p class="sub">Diagnóstico computarizado, inyección electrónica, frenos, suspensión, aire acondicionado y mucho más. Tres talleres en la Grande Région de Montréal listos para atenderte.</p>
+      <div class="hero-btns">
+        <a href="#servicios" class="btn btn-red">Ver servicios mecánicos</a>
+        <a href="#sucursales" class="btn btn-outline">Encontrar sucursal</a>
+      </div>
+    </div>
+  </div>
+  <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1714703394111-a4ef8bfc750f?auto=format&fit=crop&w=1800&q=80')">
+    <div class="slide-content">
+      <div class="slide-count mono">03 / 03 — VENTA DE AUTOS USADOS</div>
+      <h1>Tu vehículo ideal<br><span>ya te está esperando.</span></h1>
+      <p class="sub">Vehículos certificados e inspeccionados, financiamiento sin complicaciones y el mejor valor por tu dinero. Programa hoy tu prueba de manejo.</p>
+      <div class="hero-btns">
+        <a href="#autos" class="btn btn-red">Ver autos disponibles</a>
+        <a href="#contacto" class="btn btn-outline">Agendar prueba de manejo</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-dots" id="heroDots"></div>
+</section>
+
+<div class="hazard"></div>
+
+<!-- ABOUT -->
+<section id="nosotros">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="eyebrow">Desde Montréal para toda la comunidad</div>
+      <h2>Un solo nombre,<br>tres talleres de confianza.</h2>
+      <p style="color:var(--steel); margin-top:18px; font-size:1.05rem;">Garage Luis es una red de talleres mecánicos y de carrocería dirigida por Luis Díaz, con sucursales en Saint-Michel, Saint-Hubert y Montréal-Nord. Mecánica general, carrocería y pintura, y venta de autos usados certificados, todo bajo un mismo compromiso: un trabajo honesto, bien hecho y a un precio justo.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="num">3</div><div class="label">Sucursales activas</div></div>
+        <div class="stat"><div class="num">215+</div><div class="label">Seguidores en Facebook</div></div>
+        <div class="stat"><div class="num">100%</div><div class="label">Cotización gratuita</div></div>
+      </div>
+    </div>
+    <div class="about-photo reveal">
+      <img src="https://images.unsplash.com/photo-1640682841767-cdfce3aea6e0?auto=format&fit=crop&w=900&q=80" alt="Herramientas de mecánico Garage Luis">
+      <div class="badge-stamp">Garantía<br>de taller</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS (tabs) -->
+<section class="services-dark" id="servicios">
+  <div class="wrap">
+    <div class="section-head on-dark reveal">
+      <div class="eyebrow">Qué hacemos</div>
+      <h2>Servicios de taller,<br>de punta a punta.</h2>
+      <p>Elige el área que necesitas: carrocería y pintura, mecánica general, o venta de autos usados.</p>
+    </div>
+    <div class="service-tabs">
+      <button class="tab-btn active" data-tab="0">Carrocería &amp; pintura</button>
+      <button class="tab-btn" data-tab="1">Mecánica general</button>
+      <button class="tab-btn" data-tab="2">Venta de autos usados</button>
+    </div>
+    <div class="service-panels">
+      <div class="service-panel active" id="carroceria">
+        <img src="http://arqfra-ai.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-22-at-6.00.33-PM-2.jpeg" alt="Servicio de carrocería y pintura Garage Luis">
+        <div>
+          <h3>Carrocería — Servicios de pintura</h3>
+          <ul class="service-list">
+            <li>Reparación de óxido</li>
+            <li>Pintura completa y retoques</li>
+            <li>Arreglo de abolladuras y rayones</li>
+            <li>Soldadura por puntos</li>
+          </ul>
+          <a href="tel:5143188440" class="btn btn-red">Cotización gratuita: 514-318-8440</a>
+        </div>
+      </div>
+      <div class="service-panel" id="mecanica">
+        <img src="http://arqfra-ai.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-22-at-6.00.34-PM.jpeg" alt="Servicio mecánico Garage Luis">
+        <div>
+          <h3>Mecánica general y diagnóstico</h3>
+          <ul class="service-list">
+            <li>Mecánica general e inyección electrónica</li>
+            <li>Servicio eléctrico y diagnóstico computarizado</li>
+            <li>Cambio de aceite, suspensión y frenos</li>
+            <li>Aire acondicionado y neumáticos (llantas)</li>
+            <li>Especialistas en alternador, amortiguadores y timing belt</li>
+          </ul>
+          <a href="tel:4504628556" class="btn btn-red">Cotización gratuita: 450-462-8556</a>
+        </div>
+      </div>
+      <div class="service-panel" id="autos">
+        <img src="http://arqfra-ai.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-22-at-6.00.32-PM-4.jpeg" alt="Venta de autos usados Garage Luis">
+        <div>
+          <h3>Venta de autos usados</h3>
+          <ul class="service-list">
+            <li>Vehículos certificados e inspeccionados</li>
+            <li>Mejor valor por tu dinero</li>
+            <li>Financiamiento sin complicaciones</li>
+            <li>Auto de cortesía mientras se repara el tuyo</li>
+          </ul>
+          <a href="tel:5143188440" class="btn btn-red">Programa tu prueba de manejo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Por qué elegirnos</div>
+      <h2>Trabajo de taller,<br>con palabra de honor.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="n mono">A</div>
+        <h4>Diagnóstico honesto</h4>
+        <p>Te explicamos qué tiene tu auto y qué opciones reales tienes, sin tecnicismos ni sorpresas en la factura.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="n mono">B</div>
+        <h4>Tres sucursales</h4>
+        <p>Saint-Michel, Saint-Hubert y Montréal-Nord: encuentra el taller Garage Luis más cerca de ti.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="n mono">C</div>
+        <h4>Auto de cortesía</h4>
+        <p>Mientras reparamos tu vehículo en ciertas sucursales, te prestamos uno para que sigas tu día sin parar.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="n mono">D</div>
+        <h4>Cotización gratuita</h4>
+        <p>Sin costo y sin compromiso. Llama, escribe o pasa por el taller y te decimos exactamente qué necesitas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<section class="promo">
+  <div class="wrap promo-inner">
+    <div>
+      <div class="eyebrow" style="color:#ffe3e0;"><span style="border-left:none;"></span>Oferta del mes — Saint-Hubert</div>
+      <h2>Neumáticos de verano gratis con tu cambio de frenos.</h2>
+      <p class="quote">"Durante todo el mes, si realiza el cambio de discos y pastillas de freno, le instalamos gratuitamente los neumáticos de verano montados en sus rines."</p>
+    </div>
+    <div class="promo-card">
+      <div class="month mono">PROMOCIÓN VIGENTE</div>
+      <h3>Frenos + neumáticos</h3>
+      <a href="tel:4504628556" class="btn btn-black" style="width:100%;">Reservar cita: 450-462-8556</a>
+    </div>
+  </div>
+</section>
+
+<div class="hazard thin"></div>
+
+<!-- LOCATIONS -->
+<section id="sucursales">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Encuéntranos</div>
+      <h2>Tres talleres,<br>una misma familia.</h2>
+      <p>Cada sucursal Garage Luis tiene su propia especialidad. Elige la más cercana o la que resuelva lo que tu auto necesita.</p>
+    </div>
+    <div class="loc-grid">
+
+      <div class="loc-card reveal">
+        <div class="loc-top">
+          <div class="tag mono">CARROCERÍA · VENTA DE AUTOS</div>
+          <h3>Saint-Michel</h3>
+        </div>
+        <iframe class="loc-map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=8527+9e+Avenue,+Saint-Michel,+Montr%C3%A9al,+H1Z+2Z6&output=embed"></iframe>
+        <div class="loc-body">
+          <div class="loc-line"><svg viewBox="0 0 24 24"><path d="M12 2C7.6 2 4 5.6 4 10c0 5.4 8 12 8 12s8-6.6 8-12c0-4.4-3.6-8-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>8527 9e Avenue, Saint-Michel, Montréal, H1Z 2Z6</div>
+          <div class="loc-line"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.7 5.1 6.5 6.5l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1.1.5 1.1 1.1V20c0 .6-.5 1.1-1.1 1.1C10.6 21.1 2.9 13.4 2.9 3.9 2.9 3.3 3.4 2.8 4 2.8h3.4c.6 0 1.1.5 1.1 1.1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1L6.6 10.8z"/></svg>514-318-8440</div>
+        </div>
+        <div class="loc-actions">
+          <a href="tel:5143188440" class="btn btn-black">Llamar</a>
+          <a href="https://www.google.com/maps?q=8527+9e+Avenue,+Saint-Michel,+Montr%C3%A9al,+H1Z+2Z6" target="_blank" rel="noopener" class="btn btn-outline" style="color:var(--black); border-color:var(--black);">Cómo llegar</a>
+        </div>
+      </div>
+
+      <div class="loc-card reveal">
+        <div class="loc-top">
+          <div class="tag mono">MECÁNICA · ELÉCTRICO</div>
+          <h3>Saint-Hubert</h3>
+        </div>
+        <iframe class="loc-map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=1580+Rue+Soucy,+Saint-Hubert,+QC+J4T+1A3&output=embed"></iframe>
+        <div class="loc-body">
+          <div class="loc-line"><svg viewBox="0 0 24 24"><path d="M12 2C7.6 2 4 5.6 4 10c0 5.4 8 12 8 12s8-6.6 8-12c0-4.4-3.6-8-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>1580 Rue Soucy, Saint-Hubert, QC J4T 1A3</div>
+          <div class="loc-line"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.7 5.1 6.5 6.5l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1.1.5 1.1 1.1V20c0 .6-.5 1.1-1.1 1.1C10.6 21.1 2.9 13.4 2.9 3.9 2.9 3.3 3.4 2.8 4 2.8h3.4c.6 0 1.1.5 1.1 1.1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1L6.6 10.8z"/></svg>450-462-8556</div>
+          <div class="loc-line"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 10.6l4.2 2.5-.8 1.3-5-3V6h1.6v6.6z"/></svg>Lun–Vie 7:00–18:00 · Sáb 8:00–15:00</div>
+        </div>
+        <div class="loc-actions">
+          <a href="tel:4504628556" class="btn btn-black">Llamar</a>
+          <a href="https://www.google.com/maps?q=1580+Rue+Soucy,+Saint-Hubert,+QC+J4T+1A3" target="_blank" rel="noopener" class="btn btn-outline" style="color:var(--black); border-color:var(--black);">Cómo llegar</a>
+        </div>
+      </div>
+
+      <div class="loc-card reveal">
+        <div class="loc-top">
+          <div class="tag mono">MECÁNICA · FRENOS · CLUTCH</div>
+          <h3>Montréal-Nord</h3>
+        </div>
+        <iframe class="loc-map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=10400+Rue+Drapeau,+Montr%C3%A9al-Nord,+H1H+3J2&output=embed"></iframe>
+        <div class="loc-body">
+          <div class="loc-line"><svg viewBox="0 0 24 24"><path d="M12 2C7.6 2 4 5.6 4 10c0 5.4 8 12 8 12s8-6.6 8-12c0-4.4-3.6-8-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>10400 Rue Drapeau, Montréal-Nord, H1H 3J2</div>
+          <div class="loc-line"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.7 5.1 6.5 6.5l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1.1.5 1.1 1.1V20c0 .6-.5 1.1-1.1 1.1C10.6 21.1 2.9 13.4 2.9 3.9 2.9 3.3 3.4 2.8 4 2.8h3.4c.6 0 1.1.5 1.1 1.1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1L6.6 10.8z"/></svg>514-318-8440</div>
+          <div class="loc-line"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 10.6l4.2 2.5-.8 1.3-5-3V6h1.6v6.6z"/></svg>Auto de cortesía mientras se repara el tuyo</div>
+        </div>
+        <div class="loc-actions">
+          <a href="tel:5143188440" class="btn btn-black">Llamar</a>
+          <a href="https://www.google.com/maps?q=10400+Rue+Drapeau,+Montr%C3%A9al-Nord,+H1H+3J2" target="_blank" rel="noopener" class="btn btn-outline" style="color:var(--black); border-color:var(--black);">Cómo llegar</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galeria" style="background:var(--white);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Galería</div>
+      <h2>El taller, por dentro.</h2>
+      <p>Un vistazo a nuestro trabajo diario: carrocería, mecánica y el equipo detrás de cada reparación.</p>
+    </div>
+    <div class="gallery-grid">
+      <a href="http://arqfra-ai.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-22-at-6.00.33-PM-2.jpeg" target="_blank" rel="noopener" class="tall">
+        <img src="http://arqfra-ai.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-22-at-6.00.33-PM-2.jpeg" alt="Carrocería Garage Luis">
+      </a>
+      <a href="https://images.unsplash.com/photo-1702146713858-8e7d1cc29fe8?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener">
+        <img src="https://images.unsplash.com/photo-1702146713858-8e7d1cc29fe8?auto=format&fit=crop&w=700&q=80" alt="Mecánico trabajando bajo un vehículo">
+      </a>
+      <a href="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener">
+        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80" alt="Motor en reparación">
+      </a>
+      <a href="http://arqfra-ai.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-22-at-6.00.34-PM.jpeg" target="_blank" rel="noopener" class="tall">
+        <img src="http://arqfra-ai.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-22-at-6.00.34-PM.jpeg" alt="Servicio mecánico Garage Luis">
+      </a>
+      <a href="https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener">
+        <img src="https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&w=700&q=80" alt="Neumáticos en el taller">
+      </a>
+      <a href="https://images.unsplash.com/photo-1640682841767-cdfce3aea6e0?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener">
+        <img src="https://images.unsplash.com/photo-1640682841767-cdfce3aea6e0?auto=format&fit=crop&w=700&q=80" alt="Caja de herramientas del mecánico">
+      </a>
+      <a href="http://arqfra-ai.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-22-at-6.00.32-PM-4.jpeg" target="_blank" rel="noopener">
+        <img src="http://arqfra-ai.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-22-at-6.00.32-PM-4.jpeg" alt="Venta de autos usados Garage Luis">
+      </a>
+      <a href="https://images.unsplash.com/photo-1714703394111-a4ef8bfc750f?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener">
+        <img src="https://images.unsplash.com/photo-1714703394111-a4ef8bfc750f?auto=format&fit=crop&w=700&q=80" alt="Fila de autos usados en el lote">
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="social-strip">
+  <div class="wrap social-inner">
+    <div>
+      <div class="eyebrow" style="color:var(--amber);">Luis Garage Mecánico en Facebook</div>
+      <h3 style="color:var(--white); font-size:1.4rem;">Taller de reparación de automóviles · Servicio profesional</h3>
+    </div>
+    <div class="social-stats">
+      <div><div class="num">215</div><div class="label">Seguidores</div></div>
+      <div><div class="num">220</div><div class="label">Publicaciones</div></div>
+      <div><div class="num">$$</div><div class="label">Rango de precio</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contacto">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="section-head" style="margin-bottom:34px;">
+        <div class="eyebrow">Hablemos</div>
+        <h2>Solicita tu cotización gratis hoy mismo.</h2>
+        <p>Cuéntanos qué necesita tu auto y te contactamos con el taller correcto.</p>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('Gracias, hemos recibido tu solicitud. Te contactaremos pronto.');">
+        <div class="form-field">
+          <label for="nombre">Nombre completo</label>
+          <input id="nombre" type="text" placeholder="Tu nombre" required>
+        </div>
+        <div class="form-field">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" type="tel" placeholder="(514) 000-0000" required>
+        </div>
+        <div class="form-field">
+          <label for="sucursal">Sucursal de preferencia</label>
+          <select id="sucursal">
+            <option>Saint-Michel — Carrocería / Venta de autos</option>
+            <option>Saint-Hubert — Mecánica general</option>
+            <option>Montréal-Nord — Mecánica / Frenos</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="mensaje">¿Qué necesita tu auto?</label>
+          <textarea id="mensaje" placeholder="Describe el problema o el servicio que buscas"></textarea>
+        </div>
+        <button type="submit" class="btn btn-red" style="width:100%;">Enviar solicitud</button>
+      </form>
+    </div>
+    <div class="reveal">
+      <div class="contact-info-card">
+        <div class="row">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.7 5.1 6.5 6.5l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1.1.5 1.1 1.1V20c0 .6-.5 1.1-1.1 1.1C10.6 21.1 2.9 13.4 2.9 3.9 2.9 3.3 3.4 2.8 4 2.8h3.4c.6 0 1.1.5 1.1 1.1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1L6.6 10.8z"/></svg>
+          <div><h4>Carrocería y venta de autos</h4><p>514-318-8440</p></div>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.7 5.1 6.5 6.5l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1.1.5 1.1 1.1V20c0 .6-.5 1.1-1.1 1.1C10.6 21.1 2.9 13.4 2.9 3.9 2.9 3.3 3.4 2.8 4 2.8h3.4c.6 0 1.1.5 1.1 1.1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1L6.6 10.8z"/></svg>
+          <div><h4>Mecánica general (Saint-Hubert)</h4><p>450-462-8556</p></div>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 10.6l4.2 2.5-.8 1.3-5-3V6h1.6v6.6z"/></svg>
+          <div><h4>Horario — Saint-Hubert</h4><p>Lunes a viernes: 7:00 a.m. – 6:00 p.m.<br>Sábado: 8:00 a.m. – 3:00 p.m.</p></div>
+        </div>
+        <div class="row" style="border-bottom:none;">
+          <svg viewBox="0 0 24 24"><path d="M12 2C7.6 2 4 5.6 4 10c0 5.4 8 12 8 12s8-6.6 8-12c0-4.4-3.6-8-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>
+          <div><h4>Tres sucursales</h4><p>Saint-Michel · Saint-Hubert · Montréal-Nord</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard"></div>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <img src="http://arqfra-ai.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-22-at-6.00.34-PM-1.jpeg" alt="Garage Luis">
+      <p style="max-width:280px; font-size:.9rem;">Mecánica, carrocería y venta de autos usados. Tres talleres al servicio de la Grande Région de Montréal.</p>
+    </div>
+    <div>
+      <h5>Navegación</h5>
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#carroceria">Carrocería</a></li>
+        <li><a href="#autos">Venta de autos</a></li>
+        <li><a href="#galeria">Galería</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Sucursales</h5>
+      <ul>
+        <li>Saint-Michel, Montréal</li>
+        <li>Saint-Hubert, QC</li>
+        <li>Montréal-Nord</li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contacto</h5>
+      <ul>
+        <li><a href="tel:5143188440">514-318-8440</a></li>
+        <li><a href="tel:4504628556">450-462-8556</a></li>
+        <li><a href="#contacto">Cotización gratis</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Garage Luis. Todos los derechos reservados.</span>
+    <span>Sitio diseñado para servir a nuestra comunidad en Montréal.</span>
+  </div>
+</footer>
+
+<script>
+  // Hamburger menu
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburgerBtn.addEventListener('click', () => {
+    hamburgerBtn.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    hamburgerBtn.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }));
+
+  // Hero slider
+  const slides = document.querySelectorAll('.hero .slide');
+  const dotsWrap = document.getElementById('heroDots');
+  let current = 0;
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(dot);
+  });
+  function goTo(i){
+    slides[current].classList.remove('active');
+    dotsWrap.children[current].classList.remove('active');
+    current = i;
+    slides[current].classList.add('active');
+    dotsWrap.children[current].classList.add('active');
+  }
+  setInterval(() => { goTo((current + 1) % slides.length); }, 6500);
+
+  // Service tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = [document.getElementById('carroceria'), document.getElementById('mecanica'), document.getElementById('autos')];
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      panels[btn.dataset.tab].classList.add('active');
+    });
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
